@@ -1,56 +1,53 @@
 import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-import { HOME } from "@/constants/testIds";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import Lenis from "lenis";
+import { Toaster } from "sonner";
+import { StoreProvider } from "@/lib/store";
+import { AnnouncementBar } from "@/components/shop/AnnouncementBar";
+import { Header } from "@/components/shop/Header";
+import { Footer } from "@/components/shop/Footer";
+import { CartDrawer } from "@/components/shop/CartDrawer";
+import { CheckoutModal } from "@/components/shop/CheckoutModal";
+import { ProductModal } from "@/components/shop/ProductModal";
+import Home from "@/pages/Home";
+import Admin from "@/pages/Admin";
+import Policy from "@/pages/Policy";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
+const SmoothScroll = () => {
+  const { pathname } = useLocation();
   useEffect(() => {
-    helloWorldApi();
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    let id;
+    const raf = (t) => { lenis.raf(t); id = requestAnimationFrame(raf); };
+    id = requestAnimationFrame(raf);
+    return () => { cancelAnimationFrame(id); lenis.destroy(); };
   }, []);
-
-  return (
-    // The marker attribute below lets the platform probe detect the stock splash — remove it with this page
-    <div data-emergent-splash>
-      <header className="App-header">
-        <a
-          data-testid={HOME.emergentLink}
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  return null;
 };
 
 function App() {
   return (
-    <div className="App">
+    <StoreProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
+        <SmoothScroll />
+        <div className="min-h-screen bg-[#FAF8F5] text-[#1F2937]">
+          <AnnouncementBar />
+          <Header />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="/policy/:slug" element={<Policy />} />
+          </Routes>
+          <Footer />
+          <CartDrawer />
+          <CheckoutModal />
+          <ProductModal />
+          <Toaster position="bottom-center" richColors />
+        </div>
       </BrowserRouter>
-    </div>
+    </StoreProvider>
   );
 }
 

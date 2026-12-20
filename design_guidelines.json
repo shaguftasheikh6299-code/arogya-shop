@@ -1,0 +1,168 @@
+{
+  "theme": "Light mode primary - Warm Cream (#FAF8F5) with Deep Forest Green (#1B4332) and Terracotta (#D97706) accents",
+  "brand": {
+    "name": "Utkarsh Arogya Centre",
+    "location": "Nagpur, Maharashtra",
+    "tagline": "Modern Ayurvedic Recovery & Daily Wellness",
+    "inspiration": "hoophello.com clean D2C wellness aesthetic paired with authentic Vidarbha Ayurvedic tradition",
+    "logo_mark": "Original handcrafted SVG combining a banyan leaf and healing droplet with sunburst radial rays"
+  },
+  "typography": {
+    "heading_font": "Plus Jakarta Sans, sans-serif",
+    "body_font": "Plus Jakarta Sans, Inter, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "scale": {
+      "hero_h1": "text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]",
+      "section_h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#1B4332]",
+      "card_title": "text-base sm:text-lg font-semibold text-[#1F2937] leading-snug",
+      "eyebrow": "text-xs uppercase tracking-[0.2em] font-bold text-[#D97706]",
+      "price_current": "text-lg sm:text-xl font-bold text-[#1B4332]",
+      "price_mrp": "text-xs sm:text-sm text-stone-400 line-through font-normal",
+      "discount_badge": "text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#1B4332]"
+    }
+  },
+  "colors": {
+    "background": "#FAF8F5",
+    "surface": "#FFFFFF",
+    "surface_subtle": "#F4EFEA",
+    "primary": "#1B4332",
+    "primary_hover": "#143225",
+    "accent_terracotta": "#D97706",
+    "accent_terracotta_hover": "#B45309",
+    "text_dark": "#1F2937",
+    "text_muted": "#6B7280",
+    "border": "#E7DFD5",
+    "border_light": "rgba(27,67,50,0.08)",
+    "highlight_badge": "#FEF3C7",
+    "success": "#15803D"
+  },
+  "image_urls": {
+    "hero_banner": {
+      "url": "https://images.pexels.com/photos/5480036/pexels-photo-5480036.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Authentic stone mortar and pestle preparation of Ayurvedic herbs and petals",
+      "category": "hero_visual"
+    },
+    "pain_relief_oil": {
+      "url": "https://images.unsplash.com/photo-1671493234071-93f7b9a1f937?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxheXVydmVkaWMlMjBoZXJiYWwlMjBvaWwlMjBib3R0bGVzfGVufDB8fHx8MTc5Nzc5NDUxM3ww&ixlib=rb-4.1.0&q=85",
+      "description": "Maha Narayan Sandhi Pain Relief Taila in amber apothecary bottles",
+      "category": "products_pain_relief"
+    },
+    "herbal_wellness_infusion": {
+      "url": "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwxfHxoZXJiYWwlMjBtZWRpY2luZSUyMHdlbGxuZXNzJTIwaGVyYnN8ZW58MHx8fHwxNzk3Nzk0NTEzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Daily Immunity Kadha & Wellness Tisane with fresh healing botanicals",
+      "category": "products_daily_wellness"
+    },
+    "foot_care_salve": {
+      "url": "https://images.unsplash.com/photo-1635870224940-e7d4ded49949?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA0MTJ8MHwxfHNlYXJjaHwzfHxheXVydmVkaWMlMjBmb290JTIwY3JlYW0lMjBtYXNzYWdlJTIwb2lsfGVufDB8fHx8MTc5Nzc5NDUxOXww&ixlib=rb-4.1.0&q=85",
+      "description": "Padabhyanga Kokum & Camphor Cracked Heel Repair Butter",
+      "category": "products_foot_care"
+    },
+    "joint_care_serum": {
+      "url": "https://images.pexels.com/photos/18066456/pexels-photo-18066456.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Shallaki & Gandhapura Active Fast Joint Mobility Roll-On",
+      "category": "products_joint_care"
+    },
+    "herbal_hair_vitalizer": {
+      "url": "https://images.pexels.com/photos/17307533/pexels-photo-17307533.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Bhringraj & Brahmi Scalp & Root Therapeutic Elixir",
+      "category": "products_herbal_oils"
+    },
+    "ayurvedic_clinic_about": {
+      "url": "https://images.pexels.com/photos/5480193/pexels-photo-5480193.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Traditional mortar formulation at Utkarsh Arogya Centre Nagpur clinic",
+      "category": "about_trust_section"
+    }
+  },
+  "layout_and_components": {
+    "announcement_bar": {
+      "description": "Sticky top bar with auto-rotating Ayurvedic wellness announcements & coupon AROGYA10",
+      "items": [
+        "🌿 Extra 10% OFF with code: AROGYA10 at checkout",
+        "⚡ Free express delivery across India on orders above ₹499",
+        "🏥 Formulated by Ayurvedic Vaidyas at Utkarsh Centre, Nagpur"
+      ]
+    },
+    "header": {
+      "style": "sticky top-0 z-40 backdrop-blur-md bg-[#FAF8F5]/90 border-b border-[#E7DFD5]",
+      "nav_links": ["Shop All", "Combos", "Best Sellers", "About Nagpur Clinic", "Admin"],
+      "actions": ["Search Input Popover", "Cart Badge Button with item count indicator"]
+    },
+    "hero_section": {
+      "style": "pt-8 pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center",
+      "kinetic_reveal": "Framer motion line-by-line staggered reveal with soft opacity and translate-y",
+      "cta": {
+        "primary": "Shop Now (scrolls to catalog with sound and smooth motion)",
+        "secondary": "Explore Ayurvedic Combos"
+      },
+      "trust_pills": ["100% Classical Formulations", "No Heavy Metals", "Direct from Nagpur Arogya Kendra"]
+    },
+    "editorial_marquee": {
+      "library": "react-fast-marquee",
+      "style": "py-3 bg-[#1B4332] text-[#FAF8F5] text-xs uppercase tracking-[0.25em] font-semibold",
+      "items": ["Pain Relief Cryo-Herbs", "Cold-Pressed Sesame Taila", "Kokum Heel Butter", "Certified GMP Nagpur", "Zero Mineral Oils", "Doctor Approved"]
+    },
+    "category_pills": {
+      "categories": ["All", "Pain Relief", "Herbal Oils", "Foot Care", "Joint Care", "Daily Wellness", "Combos"],
+      "style": "Horizontal scrollable pill list with active state in Deep Forest Green, smooth click filtering"
+    },
+    "product_grid": {
+      "style": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 py-6",
+      "card_anatomy": [
+        "Product photo with aspect-square and warm stone hover zoom",
+        "Benefit Tag chip (e.g., 'Cervical & Knee Relief', 'Deep Sleep')",
+        "Customer star rating with review counts (e.g., 4.9 ★ 342 reviews)",
+        "Title and 1-line formulation note",
+        "Price stack: Current Price in ₹ + strikethrough MRP + % OFF badge",
+        "Interactive 'Add to Cart' quick button and card click opening PDP modal"
+      ]
+    },
+    "pdp_modal": {
+      "description": "Full product detail popup modal with high-res gallery, ingredient provenance, How to Use accordion, dosage, quantity selector, Add to Cart, Buy Now directly opening checkout drawer",
+      "test_ids": ["pdp-modal", "pdp-qty-increment", "pdp-qty-decrement", "pdp-add-to-cart", "pdp-buy-now"]
+    },
+    "cart_drawer": {
+      "description": "Slide-out right drawer with free shipping progress bar (target ₹499), item list, quantity adjustment, coupon code applicator ('AROGYA10' gives 10% instant discount), subtotal, and Proceed to Checkout button",
+      "test_ids": ["cart-drawer", "cart-free-shipping-progress", "coupon-input", "coupon-apply-btn", "checkout-button"]
+    },
+    "checkout_modal": {
+      "description": "Streamlined modal with customer name, phone, Nagpur/India address, pincode, payment option (Razorpay Instant Placeholder or Cash on Delivery), order summary with discount applied",
+      "test_ids": ["checkout-modal", "checkout-name-input", "checkout-phone-input", "checkout-address-input", "checkout-pay-razorpay", "checkout-pay-cod", "place-order-button"]
+    },
+    "order_confirmation": {
+      "description": "Clean celebration screen with Order ID, summary, timestamp, and instant 'Chat on WhatsApp with Nagpur Vaidya' link for dosage guidance",
+      "test_ids": ["order-confirmation-screen", "whatsapp-confirm-link"]
+    },
+    "admin_panel": {
+      "description": "Accessible via /admin or Header Admin button. Guarded by PIN 1234. Enables toggling in-stock status, adding new herbal products, editing prices, and viewing live customer orders saved in localStorage",
+      "test_ids": ["admin-pin-input", "admin-pin-submit", "admin-product-table", "admin-add-product-btn", "admin-orders-list"]
+    },
+    "policy_footer": {
+      "description": "Comprehensive footer with Nagpur Clinic Address (Dharampeth, Nagpur), Ayush Dept guidelines, Shipping policy (₹499 free threshold), Returns & Refund, Privacy Policy, Terms, and newsletter sign up",
+      "test_ids": ["footer-section", "footer-policy-link-shipping", "footer-policy-link-refund", "footer-policy-link-privacy"]
+    }
+  },
+  "motion_and_effects": {
+    "smooth_scroll": "Lenis momentum smooth scrolling enabled on document",
+    "framer_motion": {
+      "card_reveal": "Initial { opacity: 0, y: 20 }, Animate { opacity: 1, y: 0 } with stagger 0.05s",
+      "drawer": "Spring slide from right ({ x: '100%' } to { x: 0 })",
+      "modal_overlay": "Backdrop blur fade in with scale 0.98 to 1.0"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build the complete application directly with clean React (.js) code in /app/frontend/src.",
+    "Implement mock products with rich authentic Ayurvedic data (Maha Narayan Taila, Kokum Heel Balm, Shallaki Roll-on, Bhringraj Hair Oil, Kadha Kwath, Pain Relief Combo, Foot Spa Combo).",
+    "Persist cart, applied coupon ('AROGYA10'), orders, and product stock updates in localStorage so all interactions work seamlessly without backend errors.",
+    "Install and integrate lenis for smooth scrolling, and lucide-react for sharp minimalist e-commerce icons.",
+    "Ensure all buttons, form fields, and modal toggles have the specified data-testid attributes for robust test coverage.",
+    "Provide a dedicated PIN login modal for Admin (/admin or clicking Admin in the nav) with default PIN 1234.",
+    "Never use raw transparent headers; apply backdrop-blur-md with bg-[#FAF8F5]/90 to maintain contrast over scrolling contents.",
+    "Keep typography crisp: Plus Jakarta Sans with generous whitespace and warm earthy cream palette."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Do not produce generic AI slop. Stick strictly to the Hoop-inspired earthy luxury aesthetic: Warm Cream, Forest Green, Terracotta accents.",
+    "Every button must have active/hover feedback (scale-95 or color tint).",
+    "Include toast feedback using sonner on every Add to Cart, Coupon Apply, Order Placed, and Admin update.",
+    "Ensure mobile responsiveness: mobile bottom quick-bar or floating cart toggle for effortless thumb reach."
+  ]
+}
