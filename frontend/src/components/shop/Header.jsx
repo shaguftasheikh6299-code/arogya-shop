@@ -4,12 +4,15 @@ import { Search, ShoppingBag, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "./Logo";
 import { useStore } from "@/lib/store";
+import { PackageSearch } from "lucide-react";
+import TrackOrderModal from "@/components/TrackOrderModal";
 
 const scrollToShop = () => setTimeout(() => document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }), 60);
 
 export const Header = () => {
   const { count, setCartOpen, setCategory, setBestOnly, search, setSearch } = useStore();
   const [menu, setMenu] = useState(false);
+  const [trackOpen, setTrackOpen] = useState(false);
   const nav = useNavigate();
   const loc = useLocation();
 
@@ -60,7 +63,7 @@ export const Header = () => {
           whileTap={{ scale: 0.9 }}
           data-testid="cart-icon-btn"
           onClick={() => setCartOpen(true)}
-          className="relative ml-auto md:ml-0 w-11 h-11 rounded-full bg-[#1B4332] text-[#FAF8F5] flex items-center justify-center hover:bg-[#143225] transition-colors"
+          className="relative w-11 h-11 rounded-full bg-[#1B4332] text-[#FAF8F5] flex items-center justify-center hover:bg-[#143225] transition-colors"
           aria-label="Open cart"
         >
           <ShoppingBag className="w-[18px] h-[18px]" />
@@ -100,5 +103,6 @@ export const Header = () => {
         )}
       </AnimatePresence>
     </header>
+      <TrackOrderModal open={trackOpen} onClose={() => setTrackOpen(false)} />
   );
 };
