@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import { X, Search, PackageCheck, Clock, Truck, CheckCircle2 } from "lucide-react";
 import { useStore, inr } from "@/lib/store";
 
@@ -25,8 +26,8 @@ export default function TrackOrderModal({ open, onClose }) {
     return { cls: "bg-amber-100 text-amber-800", icon: Clock };
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+  return createPortal(
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b pb-3">
           <div className="flex items-center gap-2 font-semibold text-emerald-950">
@@ -96,6 +97,7 @@ export default function TrackOrderModal({ open, onClose }) {
           })}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
