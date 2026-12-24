@@ -102,7 +102,7 @@ export const Header = () => {
           </motion.nav>
         )}
       </AnimatePresence>
+          <TrackOrderModal open={trackOpen} onClose={() => setTrackOpen(false)} />
     </header>
-      <TrackOrderModal open={trackOpen} onClose={() => setTrackOpen(false)} />
   );
 };
