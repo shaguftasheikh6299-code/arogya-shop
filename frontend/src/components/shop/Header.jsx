@@ -64,9 +64,10 @@ export const Header = () => {
             onClick={() => setTrackOpen(true)}
             aria-label="Track order"
             title="Track Order"
-            className="ml-auto md:ml-0 w-10 h-10 rounded-full border border-[#184332]/25 text-[#184332] flex items-center justify-center hover:bg-[#184332]/10 transition-colors"
+            className="ml-auto md:ml-0 px-3 h-10 rounded-full border border-[#184332]/25 text-[#184332] flex items-center gap-1.5 text-xs font-medium whitespace-nowrap hover:bg-[#184332]/10 transition-colors"
           >
-            <PackageSearch className="w-[18px] h-[18px]" />
+            <PackageSearch className="w-4 h-4 shrink-0" />
+            <span>My Orders</span>
           </button>
           <motion.button
           whileTap={{ scale: 0.9 }}
