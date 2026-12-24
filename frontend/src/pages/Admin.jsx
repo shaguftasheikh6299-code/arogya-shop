@@ -5,6 +5,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { AdminProducts } from "@/components/admin/AdminProducts";
 import { AdminOrders } from "@/components/admin/AdminOrders";
 import { AdminAnnouncements } from "@/components/admin/AdminAnnouncements";
+import { AdminSettings } from "@/components/admin/AdminSettings";
 
 const PIN = "1234";
 
@@ -45,10 +46,12 @@ export default function Admin() {
           <TabsTrigger value="products" data-testid="admin-tab-products">Products</TabsTrigger>
           <TabsTrigger value="orders" data-testid="admin-tab-orders">Orders</TabsTrigger>
           <TabsTrigger value="announcement" data-testid="admin-tab-announcement">Announcement</TabsTrigger>
+          <TabsTrigger value="settings" data-testid="admin-tab-settings">Site Settings</TabsTrigger>
         </TabsList>
         <TabsContent value="products"><AdminProducts /></TabsContent>
         <TabsContent value="orders"><AdminOrders /></TabsContent>
         <TabsContent value="announcement"><AdminAnnouncements /></TabsContent>
+        <TabsContent value="settings"><AdminSettings /></TabsContent>
       </Tabs>
     </main>
   );

@@ -5,11 +5,6 @@ import { IMG } from "@/data/products";
 import { useStore } from "@/lib/store";
 
 const EASE = [0.22, 1, 0.36, 1];
-const LINES = [
-  { t: "Ancient roots.", c: "text-[#1B4332]" },
-  { t: "Modern relief.", c: "text-[#D97706] italic" },
-  { t: "Made in Nagpur.", c: "text-[#1B4332]" },
-];
 
 const MaskLine = ({ children, i, className }) => (
   <span className="block overflow-hidden pb-[0.08em]">
@@ -25,7 +20,7 @@ const MaskLine = ({ children, i, className }) => (
 );
 
 export const Hero = () => {
-  const { setCategory, setBestOnly } = useStore();
+  const { setCategory, setBestOnly, siteSettings } = useStore();
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
@@ -33,6 +28,12 @@ export const Hero = () => {
   const my = useMotionValue(0);
   const rx = useSpring(useTransform(my, [-0.5, 0.5], [6, -6]), { stiffness: 120, damping: 18 });
   const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-8, 8]), { stiffness: 120, damping: 18 });
+
+  const LINES = [
+    { t: siteSettings?.heroLine1 || "Ancient roots.", c: "text-[#1B4332]" },
+    { t: siteSettings?.heroLine2 || "Modern relief.", c: "text-[#D97706] italic" },
+    { t: siteSettings?.heroLine3 || "Made in Nagpur.", c: "text-[#1B4332]" },
+  ];
 
   const onMove = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
@@ -52,14 +53,14 @@ export const Hero = () => {
         <div className="lg:col-span-7 relative z-10">
           <motion.p initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
             className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.22em] font-bold text-[#D97706] mb-6">
-            <Leaf className="w-3.5 h-3.5" /> Classical Ayurveda · Since Vaidya tradition
+            <Leaf className="w-3.5 h-3.5" /> {siteSettings?.heroTag || "Classical Ayurveda · Since Vaidya tradition"}
           </motion.p>
           <h1 className="font-extrabold tracking-[-0.035em] leading-[0.98] text-[44px] sm:text-6xl lg:text-[84px]">
-            {LINES.map((l, i) => <MaskLine key={l.t} i={i} className={l.c}>{l.t}</MaskLine>)}
+            {LINES.map((l, i) => <MaskLine key={i} i={i} className={l.c}>{l.t}</MaskLine>)}
           </h1>
           <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease: EASE }}
             className="mt-7 max-w-lg text-base sm:text-lg text-[#4B5563] leading-relaxed">
-            Pain relief oils, joint balms and daily wellness blends — prepared by the Vaidyas of Utkarsh Arogya Centre and shipped to your doorstep.
+            {siteSettings?.heroSub || "Pain relief oils, joint balms and daily wellness blends — prepared by the Vaidyas of Utkarsh Arogya Centre and shipped to your doorstep."}
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.75, ease: EASE }}
             className="mt-9 flex flex-wrap gap-3">
@@ -74,7 +75,7 @@ export const Hero = () => {
           </motion.div>
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="mt-10 flex items-center gap-4 text-sm">
             <div className="flex">{[0, 1, 2, 3, 4].map((s) => <Star key={s} className="w-4 h-4 fill-[#D97706] text-[#D97706]" />)}</div>
-            <span className="text-[#4B5563]"><b className="text-[#1F2937]">4.7/5</b> from 8,000+ happy customers</span>
+            <span className="text-[#4B5563]">{siteSettings?.reviewText || "4.7/5 from 8,000+ happy customers"}</span>
           </motion.div>
         </div>
 
@@ -86,7 +87,7 @@ export const Hero = () => {
             style={{ rotateX: rx, rotateY: ry }}
             className="relative aspect-[4/5] w-full max-w-[460px] mx-auto overflow-hidden bg-[#1B4332]"
           >
-            <motion.img style={{ y: imgY, scale: 1.15 }} src={IMG.oil1} alt="Vatari Pain Relief Taila" className="absolute inset-0 w-full h-full object-cover" />
+            <motion.img style={{ y: imgY, scale: 1.15 }} src={siteSettings?.heroImage || IMG.oil1} alt="Vatari Pain Relief Taila" className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,transparent_30%,rgba(27,67,50,0.55)_100%)]" />
           </motion.div>
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.1, duration: 0.7, ease: EASE }}

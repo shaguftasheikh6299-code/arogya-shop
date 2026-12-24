@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useStore } from "@/lib/store";
 
 export const LogoMark = ({ className = "w-9 h-9" }) => (
   <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
@@ -9,12 +10,23 @@ export const LogoMark = ({ className = "w-9 h-9" }) => (
   </svg>
 );
 
-export const Logo = ({ light = false }) => (
-  <Link to="/" data-testid="brand-logo" className="flex items-center gap-2.5 shrink-0">
-    <LogoMark />
-    <span className="leading-none">
-      <span className={`block font-extrabold tracking-tight text-[15px] ${light ? "text-[#FAF8F5]" : "text-[#1B4332]"}`}>Utkarsh Arogya</span>
-      <span className={`block text-[10px] uppercase tracking-[0.28em] mt-1 ${light ? "text-[#FAF8F5]/70" : "text-[#D97706]"}`}>Centre · Nagpur</span>
-    </span>
-  </Link>
-);
+export const Logo = ({ light = false }) => {
+  const { siteSettings } = useStore();
+  return (
+    <Link to="/" data-testid="brand-logo" className="flex items-center gap-2.5 shrink-0">
+      {siteSettings?.logoUrl ? (
+        <img src={siteSettings.logoUrl} alt={siteSettings.brandName} className="w-9 h-9 rounded-xl object-cover" />
+      ) : (
+        <LogoMark />
+      )}
+      <span className="leading-none">
+        <span className={`block font-extrabold tracking-tight text-[15px] ${light ? "text-[#FAF8F5]" : "text-[#1B4332]"}`}>
+          {siteSettings?.brandName || "Utkarsh Arogya"}
+        </span>
+        <span className={`block text-[10px] uppercase tracking-[0.28em] mt-1 ${light ? "text-[#FAF8F5]/70" : "text-[#D97706]"}`}>
+          {siteSettings?.tagline || "Centre · Nagpur"}
+        </span>
+      </span>
+    </Link>
+  );
+};

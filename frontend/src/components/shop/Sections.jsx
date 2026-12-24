@@ -1,27 +1,31 @@
 import { motion } from "framer-motion";
 import { Leaf, FlaskConical, Truck, HeartHandshake, MapPin } from "lucide-react";
 import { IMG } from "@/data/products";
+import { useStore } from "@/lib/store";
 
 const reveal = { initial: { opacity: 0, y: 30 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.15 }, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } };
 
-const TRUST = [
-  { I: Leaf, t: "Classical recipes", d: "Formulas from Ayurvedic texts, nothing synthetic." },
-  { I: FlaskConical, t: "Tested every batch", d: "Checked for purity before it leaves our pharmacy." },
-  { I: Truck, t: "Ships in 24 hrs", d: "From Nagpur to anywhere in India." },
-  { I: HeartHandshake, t: "Vaidya support", d: "WhatsApp our doctors for usage guidance." },
-];
+export const TrustStrip = () => {
+  const { siteSettings } = useStore();
+  const TRUST = [
+    { I: Leaf, t: siteSettings?.card1Title || "Classical recipes", d: siteSettings?.card1Desc || "Formulas from Ayurvedic texts, nothing synthetic." },
+    { I: FlaskConical, t: siteSettings?.card2Title || "Tested every batch", d: siteSettings?.card2Desc || "Checked for purity before it leaves our pharmacy." },
+    { I: Truck, t: siteSettings?.card3Title || "Ships in 24 hrs", d: siteSettings?.card3Desc || "From Nagpur to anywhere in India." },
+    { I: HeartHandshake, t: siteSettings?.card4Title || "Vaidya support", d: siteSettings?.card4Desc || "WhatsApp our doctors for usage guidance." },
+  ];
 
-export const TrustStrip = () => (
-  <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-4 gap-6" data-testid="trust-strip">
-    {TRUST.map(({ I, t, d }, k) => (
-      <motion.div key={t} {...reveal} transition={{ ...reveal.transition, delay: k * 0.08 }}>
-        <div className="w-12 h-12 rounded-2xl bg-[#1B4332] text-[#FAF8F5] flex items-center justify-center"><I className="w-5 h-5" /></div>
-        <p className="mt-4 font-bold text-[#1F2937]">{t}</p>
-        <p className="mt-1 text-sm text-[#4B5563]">{d}</p>
-      </motion.div>
-    ))}
-  </section>
-);
+  return (
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-2 lg:grid-cols-4 gap-6" data-testid="trust-strip">
+      {TRUST.map(({ I, t, d }, k) => (
+        <motion.div key={k} {...reveal} transition={{ ...reveal.transition, delay: k * 0.08 }}>
+          <div className="w-12 h-12 rounded-2xl bg-[#1B4332] text-[#FAF8F5] flex items-center justify-center"><I className="w-5 h-5" /></div>
+          <p className="mt-4 font-bold text-[#1F2937]">{t}</p>
+          <p className="mt-1 text-sm text-[#4B5563]">{d}</p>
+        </motion.div>
+      ))}
+    </section>
+  );
+};
 
 export const About = () => (
   <section id="about" data-testid="about-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 scroll-mt-28">
