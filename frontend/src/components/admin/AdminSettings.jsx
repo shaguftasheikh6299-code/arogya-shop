@@ -47,7 +47,7 @@ export const AdminSettings = () => {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-bold text-[#184332]">Site Settings (Full Control)</h2>
-          <p className="text-xs text-[#6B7280]">Change brand name, logo, hero headlines, images, marquee & trust cards.</p>
+          <p className="text-xs text-[#6B7280]">Change brand name, logo, hero, about section, footer, social links & trust cards.</p>
         </div>
         <button type="button" onClick={reset} className="text-xs font-semibold text-[#6B7280] underline">
           Reset Defaults
@@ -116,6 +116,102 @@ export const AdminSettings = () => {
         <div>
           <label className={labelCls}>Review / Rating Strip Text</label>
           <input className={inputCls} value={form.reviewText} onChange={set("reviewText")} />
+        </div>
+      </div>
+
+      {/* About / Story Section */}
+      <div className="space-y-3 border-t border-[#E7DFD5] pt-4">
+        <h3 className="text-sm font-bold text-[#184332]">About / Clinic Section</h3>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelCls}>About Small Tag</label>
+            <input className={inputCls} placeholder="Our Story" value={form.aboutTag || ""} onChange={set("aboutTag")} />
+          </div>
+          <div>
+            <label className={labelCls}>About Image URL (optional)</label>
+            <div className="flex gap-2">
+              <input className={inputCls} placeholder="https://..." value={form.aboutImage || ""} onChange={set("aboutImage")} />
+              <label className={uploadBtnCls}>
+                {uploading.aboutImage ? "..." : "Upload"}
+                <input type="file" accept="image/*" className="hidden" onChange={handleUpload("aboutImage")} />
+              </label>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label className={labelCls}>About Heading</label>
+          <input className={inputCls} placeholder="From our Nagpur clinic to your home." value={form.aboutTitle || ""} onChange={set("aboutTitle")} />
+        </div>
+        <div>
+          <label className={labelCls}>About Description</label>
+          <textarea rows={3} className="w-full p-3 rounded-xl border border-[#E7DFD5] text-sm outline-none focus:border-[#184332]" placeholder="Utkarsh Arogya Centre has helped thousands of families..." value={form.aboutText || ""} onChange={set("aboutText")} />
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelCls}>Orange Card Address Line 1</label>
+            <input className={inputCls} placeholder="Kamal Chowk, Balabhaupeth" value={form.addressLine1 || ""} onChange={set("addressLine1")} />
+          </div>
+          <div>
+            <label className={labelCls}>Orange Card Address Line 2</label>
+            <input className={inputCls} placeholder="Nagpur 440017 · Branches in Mankapur & Nandanvan" value={form.addressLine2 || ""} onChange={set("addressLine2")} />
+          </div>
+        </div>
+      </div>
+
+      {/* Footer & Social Links */}
+      <div className="space-y-3 border-t border-[#E7DFD5] pt-4">
+        <h3 className="text-sm font-bold text-[#184332]">Footer, Contact & Social Links</h3>
+        <div className="grid sm:grid-cols-3 gap-4">
+          <div>
+            <label className={labelCls}>Footer Headline 1</label>
+            <input className={inputCls} placeholder="Heal the" value={form.footerHeadline1 || ""} onChange={set("footerHeadline1")} />
+          </div>
+          <div>
+            <label className={labelCls}>Footer Accent Word</label>
+            <input className={inputCls} placeholder="Ayurvedic" value={form.footerHeadlineAccent || ""} onChange={set("footerHeadlineAccent")} />
+          </div>
+          <div>
+            <label className={labelCls}>Footer Headline 2</label>
+            <input className={inputCls} placeholder="way." value={form.footerHeadline2 || ""} onChange={set("footerHeadline2")} />
+          </div>
+        </div>
+        <div>
+          <label className={labelCls}>Footer Description</label>
+          <input className={inputCls} placeholder="Classical Ayurvedic oils, balms and wellness products..." value={form.footerDesc || ""} onChange={set("footerDesc")} />
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelCls}>Footer Address</label>
+            <input className={inputCls} placeholder="Kamal Chowk, Balabhaupeth, Nagpur 440017" value={form.footerAddress || ""} onChange={set("footerAddress")} />
+          </div>
+          <div>
+            <label className={labelCls}>Footer Branches</label>
+            <input className={inputCls} placeholder="Branches: Mankapur & Nandanvan" value={form.footerBranches || ""} onChange={set("footerBranches")} />
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelCls}>Phone Number (without +91)</label>
+            <input className={inputCls} placeholder="8007309900" value={form.contactPhone || ""} onChange={set("contactPhone")} />
+          </div>
+          <div>
+            <label className={labelCls}>WhatsApp Number (without +91)</label>
+            <input className={inputCls} placeholder="8007309900" value={form.whatsappNumber || ""} onChange={set("whatsappNumber")} />
+          </div>
+        </div>
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className={labelCls}>Email Address</label>
+            <input className={inputCls} type="email" placeholder="contact@utkarsharogya.com" value={form.email || ""} onChange={set("email")} />
+          </div>
+          <div>
+            <label className={labelCls}>Instagram Link / Handle</label>
+            <input className={inputCls} placeholder="https://instagram.com/utkarsharogya" value={form.instagramUrl || ""} onChange={set("instagramUrl")} />
+          </div>
+        </div>
+        <div>
+          <label className={labelCls}>Copyright Text</label>
+          <input className={inputCls} placeholder="© 2026 Utkarsh Arogya Centre, Nagpur. All rights reserved." value={form.copyrightText || ""} onChange={set("copyrightText")} />
         </div>
       </div>
 
