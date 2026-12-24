@@ -9,7 +9,7 @@ export const inr = (n) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 export const DEFAULT_SETTINGS = {
   brandName: "Utkarsh Arogya",
-  tagline: "",,
+  tagline: "",
   logoUrl: "",
   heroTag: "CLASSICAL AYURVEDA · SINCE VAIDYA TRADITION",
   heroLine1: "Ancient roots.",
