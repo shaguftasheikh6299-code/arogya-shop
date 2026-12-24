@@ -1,116 +1,152 @@
-import asyncio
-from contextlib import suppress
-from fastapi import FastAPI, APIRouter, Query
-from dotenv import load_dotenv
-from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
-from pymongo import ASCENDING, DESCENDING, IndexModel
 import os
+import hmac
+import hashlib
 import logging
-from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
-from typing import List
 import uuid
 from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
 
+import razorpay
+from dotenv import load_dotenv
+from fastapi import APIRouter, FastAPI, HTTPException
+from motor.motor_asyncio import AsyncIOMotorClient
+from pydantic import BaseModel, Field
+from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
-load_dotenv(ROOT_DIR / '.env')
+load_dotenv(ROOT_DIR / ".env")
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
+mongo_url = os.environ["MONGO_URL"]
 client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+db = client[os.environ.get("DB_NAME", "arogya_shop")]
 
-# One entry per collection: every field a route filters, sorts or dedupes on. Add the index in the same edit as the query.
-INDEXES: dict[str, list[IndexModel]] = {
-    "status_checks": [
-        IndexModel([("id", ASCENDING)], name="id", unique=True),
-        IndexModel([("timestamp", DESCENDING)], name="timestamp_desc"),
-    ],
-}
+app = FastAPI(title="Utkarsh Arogya API")
+api = APIRouter(prefix="/api")
 
-
-async def ensure_indexes() -> None:
-    for collection, models in INDEXES.items():
-        for model in models:  # one at a time so a bad spec skips only itself
-            try:
-                await db[collection].create_indexes([model])
-            except Exception as exc:  # never block boot on an index; the log line names what to fix
-                logging.getLogger(__name__).error("ensure_indexes(%s.%s): %s", collection, model.document["name"], exc)
-
-# Create the main app without a prefix
-app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
+# Razorpay client (safe fallback if keys not set yet)
+RZP_KEY_ID = os.environ.get("RAZORPAY_KEY_ID", "")
+RZP_KEY_SECRET = os.environ.get("RAZORPAY_KEY_SECRET", "")
+rzp_client = razorpay.Client(auth=(RZP_KEY_ID, RZP_KEY_SECRET)) if (RZP_KEY_ID and RZP_KEY_SECRET) else None
 
 
-# Define Models
-class StatusCheck(BaseModel):
-    model_config = ConfigDict(extra="ignore")  # Ignore MongoDB's _id field
-    
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
-    client_name: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-
-class StatusCheckCreate(BaseModel):
-    client_name: str
-
-# Add your routes to the router instead of directly to app
-@api_router.get("/")
+@api.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"status": "ok", "service": "utkarsh-arogya-api"}
 
-@api_router.post("/status", response_model=StatusCheck)
-async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.model_dump()
-    status_obj = StatusCheck(**status_dict)
-    
-    # Convert to dict and serialize datetime to ISO string for MongoDB
-    doc = status_obj.model_dump()
-    doc['timestamp'] = doc['timestamp'].isoformat()
-    
-    _ = await db.status_checks.insert_one(doc)
-    return status_obj
 
-@api_router.get("/status", response_model=List[StatusCheck])
-async def get_status_checks(limit: int = Query(20, ge=1, le=100)):
-    # Exclude MongoDB's _id field from the query results
-    status_checks = await db.status_checks.find({}, {"_id": 0}).sort("timestamp", -1).limit(limit).to_list(limit)
-    
-    # Convert ISO string timestamps back to datetime objects
-    for check in status_checks:
-        if isinstance(check['timestamp'], str):
-            check['timestamp'] = datetime.fromisoformat(check['timestamp'])
-    
-    return status_checks
+# ---------- Products ----------
+@api.get("/products")
+async def get_products():
+    items = await db.products.find({}, {"_id": 0}).to_list(500)
+    return items
 
-# Include the router in the main app
-app.include_router(api_router)
+
+@api.post("/products")
+async def save_product(payload: Dict[str, Any]):
+    pid = payload.get("id") or str(uuid.uuid4())[:8]
+    payload["id"] = pid
+    payload["updatedAt"] = datetime.now(timezone.utc).isoformat()
+    await db.products.update_one({"id": pid}, {"$set": payload}, upsert=True)
+    return payload
+
+
+@api.delete("/products/{product_id}")
+async def delete_product(product_id: str):
+    await db.products.delete_one({"id": product_id})
+    return {"deleted": True, "id": product_id}
+
+
+# ---------- Orders ----------
+@api.get("/orders")
+async def get_orders():
+    items = await db.orders.find({}, {"_id": 0}).sort("createdAt", -1).to_list(500)
+    return items
+
+
+@api.post("/orders")
+async def create_order(payload: Dict[str, Any]):
+    oid = payload.get("id") or ("UAC" + str(int(datetime.now().timestamp() * 1000))[-6:])
+    payload["id"] = oid
+    payload["createdAt"] = payload.get("createdAt") or datetime.now(timezone.utc).isoformat()
+    payload["status"] = payload.get("status") or "Pending"
+    await db.orders.insert_one(payload)
+    payload.pop("_id", None)
+    return payload
+
+
+@api.patch("/orders/{order_id}/status")
+async def update_order_status(order_id: str, body: Dict[str, str]):
+    status = body.get("status", "Pending")
+    res = await db.orders.update_one({"id": order_id}, {"$set": {"status": status}})
+    if res.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Order not found")
+    return {"id": order_id, "status": status}
+
+
+# ---------- Site Settings & Announcements ----------
+@api.get("/settings")
+async def get_settings():
+    doc = await db.settings.find_one({"key": "main"}, {"_id": 0})
+    return doc or {"key": "main", "siteSettings": {}, "announcements": []}
+
+
+@api.put("/settings")
+async def update_settings(payload: Dict[str, Any]):
+    payload["key"] = "main"
+    payload["updatedAt"] = datetime.now(timezone.utc).isoformat()
+    await db.settings.update_one({"key": "main"}, {"$set": payload}, upsert=True)
+    return payload
+
+
+# ---------- Razorpay Payment ----------
+class RazorpayOrderReq(BaseModel):
+    amount: int  # in rupees
+    receipt: Optional[str] = None
+
+
+@api.post("/razorpay/order")
+async def create_razorpay_order(req: RazorpayOrderReq):
+    if not rzp_client:
+        raise HTTPException(status_code=400, detail="Razorpay keys not configured on server")
+    order = rzp_client.order.create({
+        "amount": req.amount * 100,  # paise
+        "currency": "INR",
+        "receipt": req.receipt or ("rcpt_" + str(uuid.uuid4())[:8]),
+    })
+    return {"order": order, "keyId": RZP_KEY_ID}
+
+
+@api.post("/razorpay/verify")
+async def verify_razorpay_payment(body: Dict[str, str]):
+    if not RZP_KEY_SECRET:
+        raise HTTPException(status_code=400, detail="Razorpay secret not configured")
+    order_id = body.get("razorpay_order_id", "")
+    payment_id = body.get("razorpay_payment_id", "")
+    signature = body.get("razorpay_signature", "")
+    generated = hmac.new(
+        RZP_KEY_SECRET.encode(),
+        f"{order_id}|{payment_id}".encode(),
+        hashlib.sha256,
+    ).hexdigest()
+    if generated != signature:
+        raise HTTPException(status_code=400, detail="Invalid payment signature")
+    return {"verified": True, "paymentId": payment_id}
+
+
+app.include_router(api)
 
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
-    allow_origins=os.environ.get('CORS_ORIGINS', '*').split(','),
+    allow_origins=os.environ.get("CORS_ORIGINS", "*").split(","),
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-)
-logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO)
 
-@app.on_event("startup")
-async def start_index_build():
-    app.state.index_task = asyncio.create_task(ensure_indexes())  # background: a big index build must not block boot
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    app.state.index_task.cancel()  # stop a build still running before its client closes
-    with suppress(asyncio.CancelledError):
-        await app.state.index_task
     client.close()
