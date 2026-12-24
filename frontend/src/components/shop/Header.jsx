@@ -59,7 +59,16 @@ export const Header = () => {
           ))}
         </nav>
         <div className="hidden md:block flex-1 max-w-xs ml-auto">{searchBox("search-input")}</div>
-        <motion.button
+        <button
+            type="button"
+            onClick={() => setTrackOpen(true)}
+            aria-label="Track order"
+            title="Track Order"
+            className="ml-auto md:ml-0 w-10 h-10 rounded-full border border-[#184332]/25 text-[#184332] flex items-center justify-center hover:bg-[#184332]/10 transition-colors"
+          >
+            <PackageSearch className="w-[18px] h-[18px]" />
+          </button>
+          <motion.button
           whileTap={{ scale: 0.9 }}
           data-testid="cart-icon-btn"
           onClick={() => setCartOpen(true)}
