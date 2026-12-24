@@ -113,3 +113,9 @@ code {
         border-bottom-color: inherit;
     }
 }
+
+/* Prevent mobile horizontal scroll */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
