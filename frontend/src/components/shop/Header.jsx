@@ -54,7 +54,6 @@ export const Header = () => {
               <span className="absolute left-0 -bottom-1 h-[2px] w-0 bg-[#D97706] group-hover:w-full transition-[width] duration-300" />
             </button>
           ))}
-          <Link to="/admin" data-testid="nav-admin" className="text-[#6B7280] hover:text-[#1B4332]">Admin</Link>
         </nav>
         <div className="hidden md:block flex-1 max-w-xs ml-auto">{searchBox("search-input")}</div>
         <motion.button
@@ -96,7 +95,6 @@ export const Header = () => {
                   {l.label}
                 </button>
               ))}
-              <Link to="/admin" onClick={() => setMenu(false)} data-testid="m-nav-admin" className="py-3 text-lg font-semibold text-[#6B7280]">Admin</Link>
             </div>
           </motion.nav>
         )}
