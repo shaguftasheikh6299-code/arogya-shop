@@ -27,6 +27,7 @@ export const CheckoutModal = () => {
     if (!/^[6-9]\d{9}$/.test(f.phone)) return toast.error("Enter a valid 10-digit mobile number");
     if (!/^\d{6}$/.test(f.pincode)) return toast.error("Enter a valid 6-digit pincode");
     if (f.payment === "online") toast.info("Razorpay will open here once your keys are connected. Order saved as Pay Online.");
+    localStorage.setItem("uac_last_phone", f.phone);
     setOrder(s.placeOrder(f));
     setF(EMPTY);
   };
