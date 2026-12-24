@@ -24,7 +24,7 @@ export const Logo = ({ light = false }) => {
           {siteSettings?.brandName || "Utkarsh Arogya"}
         </span>
         <span className={`block text-[10px] uppercase tracking-[0.28em] mt-1 ${light ? "text-[#FAF8F5]/70" : "text-[#D97706]"}`}>
-          {siteSettings?.tagline || "Centre · Nagpur"}
+          {siteSettings?.tagline ?? ""}
         </span>
       </span>
     </Link>
