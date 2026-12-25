@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import "@/App.css";
+import BottomNav from "@/components/shop/BottomNav";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
@@ -46,6 +47,7 @@ function App() {
           <ProductModal />
           <Toaster position="bottom-center" richColors />
         </div>
+            <BottomNav />
       </BrowserRouter>
     </StoreProvider>
   );
