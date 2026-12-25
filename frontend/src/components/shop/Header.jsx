@@ -1,3 +1,4 @@
+import MobileDrawer from "@/components/shop/MobileDrawer";
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Search, ShoppingBag, Menu, X } from "lucide-react";
@@ -113,6 +114,7 @@ export const Header = () => {
         )}
       </AnimatePresence>
           <TrackOrderModal open={trackOpen} onClose={() => setTrackOpen(false)} />
+          <MobileDrawer open={menu} onClose={() => setMenu(false)} onTrackOrder={() => setTrackOpen(true)} />
     </header>
   );
 };
